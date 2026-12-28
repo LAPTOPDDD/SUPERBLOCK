@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Личные данные, история просмотров, обученные веса и локальный кэш (генерируются автоматически)
+logs/*.jsonl
+data/feedback.jsonl
+data/rules_cache.json
+models/*.pkl
+models/*.gguf*
+models/.cache/
+/.native/
+
+# Временные локальные скрипты отладки
+tools/deep_inspect.py
+
+# Локальные черновики и артефакты сборки
+/ref/
+/work/
+/READY_3DDD/
+/новый интерфейс/
+/NeuroGuard-FF-0.4.3/
+/NeuroGuard-FF-0.4.3.zip
+
+# Крупный локальный архив (не храним в репозитории)
+ОПИСАНИЕ/*.rar

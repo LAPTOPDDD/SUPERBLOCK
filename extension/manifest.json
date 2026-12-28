@@ -1,0 +1,43 @@
+{
+  "manifest_version": 2,
+  "name": "NeuroGuard-FF (LightGBM)",
+  "version": "0.4.3",
+  "description": "Локальный блокировщик рекламы на двух моделях LightGBM.",
+  "permissions": [
+    "menus",
+    "webRequest",
+    "webRequestBlocking",
+    "webNavigation",
+    "tabs",
+    "storage",
+    "<all_urls>",
+    "nativeMessaging"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "neuroguard-ff@local.dev",
+      "strict_min_version": "109.0"
+    }
+  },
+  "background": {
+    "scripts": ["native.js", "background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.mail.ru/*"],
+      "js": ["mail-early.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_title": "NeuroGuard-FF",
+    "default_popup": "popup.html"
+  }
+}

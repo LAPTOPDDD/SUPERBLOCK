@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>NeuroGuard-FF</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="hdr">
+    <div class="hdr-left">
+      <div class="brand">
+        <h1>NeuroGuard-FF</h1>
+        <svg class="brand-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l7 2.8v5.4c0 4.6-2.9 8.2-7 9.8-4.1-1.6-7-5.2-7-9.8V5.8L12 3z"/>
+        </svg>
+      </div>
+      <div class="sub">Две модели LightGBM · без баз доменов</div>
+    </div>
+    <div id="pill-server" class="pill off"><span class="dot"></span>Движок</div>
+  </header>
+
+  <section class="mode-zone">
+    <button class="mode-pill" data-mode="observe" type="button">Наблюдение</button>
+
+    <button id="orb" class="orb" data-mode="block" type="button" aria-pressed="false">
+      <span class="orb-ring"></span>
+      <span class="orb-inner">
+        <svg class="orb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l7 2.8v5.4c0 4.6-2.9 8.2-7 9.8-4.1-1.6-7-5.2-7-9.8V5.8L12 3z"/>
+        </svg>
+        <span class="orb-name">Боевой</span>
+        <span class="orb-state">АКТИВЕН</span>
+      </span>
+    </button>
+
+    <button class="mode-pill" data-mode="highlight" type="button">Подсветка</button>
+  </section>
+
+  <section class="stats">
+    <div class="stat" title="Проверено запросов и элементов на вкладке">
+      <div class="val" id="st-checked">0</div>
+      <div class="cap">Запросов</div>
+    </div>
+    <div class="stat" title="Отменено запросов и скрыто элементов">
+      <div class="val" id="st-hidden">0</div>
+      <div class="cap">Скрыто</div>
+    </div>
+    <div class="stat" title="Неоднозначные элементы, оставленные на странице">
+      <div class="val" id="st-gray">0</div>
+      <div class="cap">Серая зона</div>
+    </div>
+    <div class="stat stat-hot" title="CSS-правила, выученные движком">
+      <div class="val" id="st-rules">0</div>
+      <div class="cap">CSS-правил</div>
+    </div>
+  </section>
+
+  <section class="model-card">
+    <div class="model-head">
+      <strong id="model">LightGBM · проверяю…</strong>
+      <button id="btn-refresh" class="icon-btn" type="button" title="Обновить статус движка">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/>
+          <path d="M4 4v4h4"/>
+          <path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/>
+          <path d="M20 20v-4h-4"/>
+        </svg>
+      </button>
+    </div>
+    <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+    <div class="sub" id="trained"> </div>
+  </section>
+
+  <div class="autoblock" id="autoblock">Автоблокировка выключена · Блокировок: <b id="total">0</b></div>
+
+  <section class="actions">
+    <button id="btn-picker" class="btn-cta" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="7"/>
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+        <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+      </svg>
+      Выбрать пропущенную рекламу
+    </button>
+    <div class="row2">
+      <button id="btn-retrain" class="btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/>
+          <path d="M4 4v4h4"/>
+          <path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/>
+          <path d="M20 20v-4h-4"/>
+        </svg>
+        <span>Переобучить<br>LightGBM</span>
+      </button>
+      <button id="btn-cache" class="btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/>
+          <path d="M13 7l4 4"/>
+          <path d="M4 20h7"/>
+        </svg>
+        <span>Сбросить кэш</span>
+      </button>
+    </div>
+  </section>
+
+  <div id="status-line" class="status-line" title="Нажмите, чтобы показать события вкладки">Готов к работе · Нет срабатываний на вкладке</div>
+
+  <section id="events-panel" class="events-panel">
+    <div class="label">Последние события на вкладке</div>
+    <div id="events-list" class="events">
+      <div class="empty">Пока нет событий</div>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
